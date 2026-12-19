@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}Wayfarer — Explore Arunachal Pradesh{% endblock %}
+
+{% block styles %}
+<style>
+    :root { --ink: #20352f; --muted: #6f7c72; --green: #315d4d; --cream: #f7f6f0; --orange: #e98d58; }
+    body { background: var(--cream); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .site-nav { max-width: 1240px; margin: auto; padding: 22px 32px; }
+    .site-nav .navbar-brand { color: var(--ink); font-size: 22px; font-weight: 750; letter-spacing: -1px; }
+    .brand-mark { color: var(--orange); margin-right: 7px; }
+    .site-nav .nav-link { color: var(--muted); font-size: 14px; margin-right: 24px; }
+    .nav-cta { background: var(--green); border-radius: 999px; color: white; font-size: 13px; padding: 11px 18px; }
+    .nav-cta:hover, .hero-button:hover { background: #254a3c; color: white; text-decoration: none; }
+    .landing { max-width: 1240px; min-height: calc(100vh - 82px); margin: auto; padding: 50px 32px 80px; display: flex; align-items: center; }
+    .hero-copy { position: relative; z-index: 1; width: 52%; padding: 20px 0 35px; }
+    .eyebrow { color: var(--green); font-size: 11px; font-weight: 750; letter-spacing: 2px; text-transform: uppercase; }
+    .hero-copy h1 { max-width: 600px; margin: 20px 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(52px, 6.4vw, 82px); font-weight: 400; letter-spacing: -4px; line-height: .99; }
+    .hero-copy h1 em { color: var(--green); font-weight: 400; }
+    .hero-copy p { max-width: 430px; margin: 25px 0 30px; color: var(--muted); font-size: 17px; line-height: 1.75; }
+    .hero-button { display: inline-flex; align-items: center; gap: 25px; padding: 16px 21px; border-radius: 8px; background: var(--green); color: white; font-size: 14px; font-weight: 650; transition: background .2s ease; }
+    .hero-button:hover { transform: translateY(-1px); }
+    .hero-button span { font-size: 18px; }
+    .social-proof { display: flex; align-items: center; gap: 13px; margin-top: 37px; color: var(--muted); font-size: 12px; }
+    .avatar-stack { display: flex; padding-left: 5px; }
+    .avatar { display: grid; width: 29px; height: 29px; margin-left: -5px; place-items: center; border: 2px solid var(--cream); border-radius: 50%; background: #e6b895; font-size: 13px; }
+    .avatar:nth-child(2) { background: #c4d2b8; } .avatar:nth-child(3) { background: #e8cf85; }
+    .visual { position: relative; width: 48%; min-height: 530px; display: grid; place-items: center; }
+    .scene { position: relative; width: min(100%, 500px); height: 460px; overflow: hidden; border-radius: 48% 48% 18px 18px; background: linear-gradient(155deg, #c8d8ca 0%, #e8dfc7 47%, #d2a47e 100%); }
+    .sun { position: absolute; top: 54px; right: 76px; width: 78px; height: 78px; border-radius: 50%; background: #f7d49c; }
+    .ridge { position: absolute; right: -14%; bottom: 76px; width: 125%; height: 230px; border-radius: 50% 50% 0 0; background: #6f8b70; transform: rotate(-12deg); }
+    .ridge-back { bottom: 130px; right: 30%; width: 110%; height: 180px; background: #99ac8d; transform: rotate(12deg); }
+    .ridge-front { bottom: -96px; right: -27%; width: 150%; height: 230px; background: #385e4c; transform: rotate(-7deg); }
+    .trip-note { position: absolute; right: -3px; bottom: 49px; width: 230px; padding: 17px 19px; border: 1px solid rgba(32,53,47,.06); border-radius: 12px; background: rgba(255,255,255,.94); box-shadow: 0 14px 40px rgba(32,53,47,.12); }
+    .trip-note small { color: var(--muted); font-size: 10px; letter-spacing: 1px; text-transform: uppercase; }
+    .trip-note strong { display: block; margin-top: 5px; font-family: Georgia, serif; font-size: 20px; font-weight: 400; }
+    .trip-note span { color: var(--muted); font-size: 11px; }
+    .floating-tag { position: absolute; top: 73px; left: -9px; padding: 11px 15px; border-radius: 8px; background: white; box-shadow: 0 10px 28px rgba(32,53,47,.09); color: var(--green); font-size: 12px; font-weight: 650; }
+    @media (max-width: 767px) {
+        .site-nav { padding: 17px 20px; }
+        .landing { min-height: auto; padding: 38px 23px 60px; flex-direction: column; align-items: stretch; }
+        .hero-copy, .visual { width: 100%; }
+        .hero-copy { padding: 10px 0 25px; }
+        .hero-copy h1 { font-size: clamp(52px, 13vw, 72px); letter-spacing: -3px; }
+        .hero-copy p { font-size: 15px; }
+        .visual { min-height: 370px; }
+        .scene { height: 350px; width: 88%; }
+        .sun { top: 42px; right: 45px; width: 60px; height: 60px; }
+        .trip-note { right: 0; bottom: 24px; width: 205px; }
+        .floating-tag { top: 45px; left: 0; }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<main class="landing">
+    <section class="hero-copy">
+        <div class="eyebrow">Discover Arunachal Pradesh</div>
+        <h1>Find your way through <em>Arunachal.</em></h1>
+        <p>Plan a journey through the Land of the Dawn-Lit Mountains — from winding Himalayan roads to quiet valleys and welcoming towns.</p>
+        <a class="hero-button" href="{{ url_for('create_trip') }}">Create a trip <span aria-hidden="true">↗</span></a>
+        <div class="social-proof">
+            <div class="avatar-stack" aria-hidden="true"><span class="avatar">☺</span><span class="avatar">☺</span><span class="avatar">☺</span></div>
+            <span>Good trips start with a first step.</span>
+        </div>
+    </section>
+    <section class="visual" aria-label="A scenic mountain destination">
+        <div class="scene">
+            <div class="sun"></div>
+            <div class="ridge ridge-back"></div>
+            <div class="ridge"></div>
+            <div class="ridge ridge-front"></div>
+        </div>
+        <div class="floating-tag">✦ &nbsp; Northeast India</div>
+        <div class="trip-note"><small>Your next destination</small><strong>Arunachal Pradesh</strong><span>Mountain air · Quiet valleys · New roads</span></div>
+    </section>
+</main>
+{% endblock %}
